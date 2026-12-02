@@ -627,6 +627,17 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
 /* ---------- карточка блюда без фото ---------- */
 .dish.noimg{background:linear-gradient(180deg,rgba(207,168,74,.05),rgba(207,168,74,0) 60%)}
 .dish.noimg .dish-body{padding-top:20px}
+
+/* ---------- Отзывы: только правда ---------- */
+.rev-live{display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
+@media(min-width:860px){.rev-live{grid-template-columns:300px minmax(0,1fr);gap:56px}}
+.rev-num{display:flex;flex-direction:column;gap:10px;padding:26px 24px;border:1px solid var(--line-gold);
+  border-radius:18px;background:linear-gradient(180deg,rgba(207,168,74,.08),rgba(207,168,74,.01))}
+.rev-num .stars{display:flex;gap:4px}
+.rev-num .stars svg{width:16px;height:16px;fill:var(--gold);stroke:none}
+.rev-num b{font-family:var(--f-display);font-size:54px;line-height:1;letter-spacing:-.02em;color:var(--ink);font-weight:400}
+.rev-num span{font-size:13px;color:var(--muted);line-height:1.5}
+.rev-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 </style>
   <link rel="preload" as="image" href="img/hero_pho.webp" fetchpriority="high" />
 </head>
@@ -759,7 +770,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
         <a class="btn btn-line" href="tel:+79096506699">+7 909 650-66-99</a>
       </div>
       <div class="hero-meta">
-        <div><b>5.0</b><span>Яндекс Карты</span></div>
+        <div><b>98</b><span>отзывов на Яндекс Картах</span></div>
         <div><b>12 ч</b><span>Варка бульона</span></div>
         <div><b>850 мл</b><span>Большая порция</span></div>
         <div><b>−10%</b><span>На вынос</span></div>
@@ -806,9 +817,9 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
       </div>
       <div class="why-cell">
         <span class="n">04</span>
-        <h3>Рейтинг 5.0 на Яндекс Картах</h3>
-        <p>Каждый отзыв — про вкус, а не про доставку: гости отмечают прозрачный бульон, честные порции и хрустящие нэмы.</p>
-        <div class="mark"><i data-lucide="star"></i></div>
+        <h3>98 отзывов на Яндекс Картах</h3>
+        <p>Мы не держим отзывы у себя на сайте: их нельзя подделать на Яндексе. Читайте настоящие — про вкус, порции и людей, которые тут работают.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -888,52 +899,22 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
 <!-- ============ REVIEWS ============ -->
 <section class="sec" id="reviews" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
-    <div class="shead rv">
-      <div>
+    <div class="rev-live rv">
+      <div class="rev-num">
+        <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></span>
+        <b>98</b>
+        <span>отзывов на Яндекс.Картах</span>
+      </div>
+      <div class="rev-txt">
         <span class="eyebrow">Отзывы</span>
-        <h2 class="h2" style="margin-top:14px">Говорят жители<br>«Люблинского парка»</h2>
+        <h2 class="h2" style="margin:14px 0 12px">Настоящие.<br>Мы их не пишем сами</h2>
+        <p class="lead" style="max-width:46ch">Отзывы живут на Яндекс.Картах, и удалить или подправить их мы не можем. Читайте, что говорят гости — и оставляйте своё, если уже были.</p>
+        <div class="rev-btns">
+          <a class="btn btn-gold" href="https://yandex.ru/maps/?text=%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B9%20%D0%A8%D0%B5%D0%BD%20%D0%9B%D1%8E%D0%B1%D0%BB%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2076%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81%202" target="_blank" rel="noopener">Читать отзывы<i data-lucide="arrow-up-right"></i></a>
+          <a class="btn btn-line" href="https://yandex.ru/maps/?text=%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B9%20%D0%A8%D0%B5%D0%BD%20%D0%9B%D1%8E%D0%B1%D0%BB%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2076%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81%202" target="_blank" rel="noopener">Оставить отзыв</a>
+        </div>
+        <p class="small" style="margin-top:14px">Откроется карточка кафе на Яндекс.Картах — там же фото, часы работы и меню.</p>
       </div>
-      <div style="display:flex;align-items:center;gap:12px">
-        <div class="stars" aria-label="Рейтинг 5 из 5">
-          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
-        </div>
-        <span class="small">5.0 · 214 отзыва на Яндекс Картах</span>
-      </div>
-    </div>
-
-    <div class="rev-grid rv">
-      <article class="rev">
-        <div class="stars" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
-        </div>
-        <p>«Бульон в Фо Бо — прозрачный, но настолько насыщенный, что я перестала варить дома. Хожу раз в неделю, узнают и помнят, что я люблю поострее».</p>
-        <div class="who"><span class="av">А</span><span><b>Анна</b><span>корпус 3 · 41 отзыв</span></span></div>
-      </article>
-      <article class="rev">
-        <div class="stars" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
-        </div>
-        <p>«Заказываю на вынос с работы. Собирают ровно к 19:00, ни разу не ждал. Бан ча в коробке — мясо отдельно от зелени, всё ещё горячее».</p>
-        <div class="who"><span class="av">Д</span><span><b>Дмитрий</b><span>корпус 1 · 18 отзывов</span></span></div>
-      </article>
-      <article class="rev">
-        <div class="stars" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
-        </div>
-        <p>«Манго-шейк — единственное, чем можно закончить любой ужин. Не приторный, густой, с настоящим манго. Забираю прямо из парка после прогулки».</p>
-        <div class="who"><span class="av">М</span><span><b>Марина</b><span>корпус 5 · 7 отзывов</span></span></div>
-      </article>
-      <article class="rev">
-        <div class="stars" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
-        </div>
-        <p>«Пришёл вечером в среду — зал полный, но шума нет. Взял том ям с креветками: остро как надо, кокос мягкий. Порция такая, что ужина хватает двоим».</p>
-        <div class="who"><span class="av">И</span><span><b>Игорь</b><span>корпус 2 · 26 отзывов</span></span></div>
-      </article>
     </div>
   </div>
 </section>
@@ -1449,7 +1430,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     { id: 'bun-bo', cat: 'hot', name: 'Бун Бо Нам Бо', desc: 'Холодная рисовая лапша, говядина, арахис, свежие травы и соус на рыбном бульоне.', base: '400 г', price: 560, img: 'img/d_bunnambo.webp', sizes: PORTION_SIZES, spice: true },
     { id: 'nem', cat: 'snack', name: 'Нэм Ран с креветкой', desc: 'Хрустящие спринг-роллы в рисовой бумаге, начинка из свинины и креветки, соус ныок-чам.', base: '4 шт · 240 г', price: 390, img: 'img/d_nem.webp', sizes: PORTION_SIZES, spice: false },
     { id: 'goi-cuon', cat: 'snack', name: 'Гой Куон', desc: 'Свежие роллы в прозрачной рисовой бумаге с креветкой, мятой и битым арахисом.', base: '3 шт · 210 г', price: 350, img: 'img/d_goicuon.webp', sizes: PORTION_SIZES, spice: false },
-    { id: 'banh-bao', cat: 'snack', name: 'Бань бао', desc: 'Паровые булочки бань бао — подаём горячими, по одной штуке.', base: '1 шт', price: 200, img: '', unit: 'шт', sizes: [{ k: 'std', label: '1 шт', f: 1 }, { k: '2', label: '2 шт', f: 1.95 }], spice: false },
+    { id: 'banh-bao', cat: 'snack', name: 'Бань бао', desc: 'Паровые булочки бань бао — подаём горячими, по одной штуке.', base: '1 шт', price: 200, img: 'img/d_banhbao.webp', unit: 'шт', sizes: [{ k: 'std', label: '1 шт', f: 1 }, { k: '2', label: '2 шт', f: 1.95 }], spice: false },
     { id: 'salad-tom', cat: 'snack', name: 'Салат том', desc: 'Свежий вьетнамский салат с заправкой из лайма и рыбного соуса.', base: '220 г', price: 549, img: 'img/d_papaya.webp', sizes: PORTION_SIZES, spice: true },
     { id: 'papaya', cat: 'snack', name: 'Салат из зелёной папайи', desc: 'Папайя, морковь, кинза, арахис и заправка из лайма и рыбного соуса.', base: '220 г', price: 320, img: 'img/d_papaya.webp', sizes: PORTION_SIZES, spice: true },
     { id: 'mango', cat: 'drink', name: 'Манго-шейк', desc: 'Спелое манго, кокосовое молоко и лёд. Без сиропов и сахара.', base: '0,4 л', price: 320, img: 'img/d_mango.webp', sizes: DRINK_SIZES, spice: false, bad: 'без сахара' },
