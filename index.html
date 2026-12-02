@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="night">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net 'sha256-mNJNCYtThZFjgg9uRAYSwaWJHa0WqzBycl1Jw55IGpo=' 'sha256-qAtFrfeJTdNc9f6TlQyuRDt8z1muHqTDUJ0BN1GYq5c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://lfdyngovfdzobxjbpveb.supabase.co wss://lfdyngovfdzobxjbpveb.supabase.co; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net 'sha256-mNJNCYtThZFjgg9uRAYSwaWJHa0WqzBycl1Jw55IGpo=' 'sha256-ZRRLhjiWRef9aFd20Nzki0WXJPjdpTtxPeTnveEMdiU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://lfdyngovfdzobxjbpveb.supabase.co wss://lfdyngovfdzobxjbpveb.supabase.co; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
 
@@ -1470,6 +1470,9 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
   const isStopped = d => !!(menuOverrides[d.id] && menuOverrides[d.id].stopped);
   const sizePrice = (d, sizeKey) => {
     const s = (d.sizes || PORTION_SIZES).find(x => x.k === sizeKey) || (d.sizes || PORTION_SIZES)[1] || { f: 1 };
+    // базовый размер — ровно та цена, что в карточке на Яндекс Картах;
+    // остальные размеры округляем до десятки, чтобы не было 713,7 ₽
+    if (s.f === 1) return priceOf(d);
     return Math.round(priceOf(d) * s.f / 10) * 10;
   };
 
