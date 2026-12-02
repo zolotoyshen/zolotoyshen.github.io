@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net 'sha256-mNJNCYtThZFjgg9uRAYSwaWJHa0WqzBycl1Jw55IGpo=' 'sha256-Lniz4w0Yt0V70vxWiXFUM0aAMLA84WkyHAgVgeegHqs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://lfdyngovfdzobxjbpveb.supabase.co wss://lfdyngovfdzobxjbpveb.supabase.co; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net 'sha256-mNJNCYtThZFjgg9uRAYSwaWJHa0WqzBycl1Jw55IGpo=' 'sha256-qAtFrfeJTdNc9f6TlQyuRDt8z1muHqTDUJ0BN1GYq5c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://lfdyngovfdzobxjbpveb.supabase.co wss://lfdyngovfdzobxjbpveb.supabase.co; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
 
@@ -1664,7 +1664,8 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     const list = DISHES.filter(d => activeCat === 'all' || d.cat === activeCat);
     $('#dishes').innerHTML = list.map(d => {
       const sizes = d.sizes || PORTION_SIZES;
-      const def = sizes.find(s => s.k === (d.cat === 'soup' ? (sizes[1] || sizes[0]).k : sizes[0].k)) || sizes[0];
+      // по умолчанию показываем базовый размер: цена на витрине совпадает с карточкой на Яндекс Картах
+    const def = sizes.find(s => s.f === 1) || sizes[0];
       const stop = isStopped(d);
       return `<article class="dish ${stop ? 'stopped' : ''} ${d.img ? '' : 'noimg'}" data-id="${d.id}">
         ${d.img ? `<div class="dish-media">
