@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Золотой Шен — вьетнамская кухня в Люблинском парке</title>
-<meta name="description" content="Золотой Шен — кафе вьетнамской кухни в ЖК «Люблинский парк». Фо Бо на бульоне 12 часов, бун ча, нэмы, манго-шейк. Самовывоз со скидкой 10%. Люблинская, 76к2. Ежедневно 10:00–22:00.">
+<meta name="description" content="Золотой Шен — кафе вьетнамской кухни в ЖК «Люблинский парк». Фо Бо на бульоне 12 часов, бун ча, нэмы, манго-шейк. На вынос со скидкой 10%. Люблинская, 76к2. Ежедневно 10:00–22:00.">
 <meta name="theme-color" content="#0C100E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -269,6 +269,8 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:400;margin:0;letter-spacing
 .dish:hover{border-color:var(--line-gold);transform:translateY(-2px);box-shadow:var(--shadow)}
 .dish-media{position:relative;overflow:hidden;background:var(--bg-soft)}
 .dish-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.1s var(--ease);filter:saturate(.97)}
+.dish-ph{width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#2a2218 0%,#14110d 62%,#0d0b09 100%);border-bottom:1px solid rgba(184,147,90,.18)}
+.dish-ph span{font:600 11px/1 Manrope,sans-serif;letter-spacing:.22em;color:rgba(200,168,116,.62)}
 .dish:hover .dish-media img{transform:scale(1.045)}
 .dish-w{position:absolute;left:12px;bottom:12px;padding:5px 9px;border-radius:var(--r-sm);
   background:color-mix(in srgb,var(--bg) 76%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);
@@ -742,7 +744,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
         <div><b>5.0</b><span>Яндекс Карты</span></div>
         <div><b>12 ч</b><span>Варка бульона</span></div>
         <div><b>850 мл</b><span>Большая порция</span></div>
-        <div><b>−10%</b><span>Самовывоз</span></div>
+        <div><b>−10%</b><span>На вынос</span></div>
       </div>
     </div>
 
@@ -780,7 +782,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
       </div>
       <div class="why-cell">
         <span class="n">03</span>
-        <h3>Самовывоз без очереди</h3>
+        <h3>На вынос без очереди</h3>
         <p>Собираем заказ к назначенному времени и отдаём со скидкой 10%. Бульон и лапша упакованы отдельно — дома всё останется горячим.</p>
         <div class="mark"><i data-lucide="package-check"></i></div>
       </div>
@@ -800,9 +802,9 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     <div class="shead rv">
       <div>
         <span class="eyebrow">Меню</span>
-        <h2 class="h2" style="margin-top:14px">Двенадцать позиций,<br>которые мы готовим каждый день</h2>
+        <h2 class="h2" style="margin-top:14px"><span id="menuCountWord">Четырнадцать</span> позиций,<br>которые мы готовим каждый день</h2>
       </div>
-      <p class="sub">Выберите размер и остроту — цена пересчитается сразу. Всё, что можно собрать в корзину, готово к самовывозу.</p>
+      <p class="sub">Выберите размер и остроту — цена пересчитается сразу. Всё, что можно собрать в корзину, готово к выдаче.</p>
     </div>
   </div>
 
@@ -817,7 +819,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     <div class="menu-note rv">
       <span>Все цены указаны в рублях</span>
       <span class="sep"></span>
-      <span>Самовывоз −10%</span>
+      <span>На вынос −10%</span>
       <span class="sep"></span>
       <span>Возможны аллергии на орехи и рыбу — уточните при заказе</span>
     </div>
@@ -878,7 +880,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
         <div class="stars" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg>
         </div>
-        <p>«Заказываю самовывозом с работы. Собирают ровно к 19:00, ни разу не ждал. Бан ча в коробке — мясо отдельно от зелени, всё ещё горячее».</p>
+        <p>«Заказываю на вынос с работы. Собирают ровно к 19:00, ни разу не ждал. Бан ча в коробке — мясо отдельно от зелени, всё ещё горячее».</p>
         <div class="who"><span class="av">Д</span><span><b>Дмитрий</b><span>корпус 1 · 18 отзывов</span></span></div>
       </article>
       <article class="rev">
@@ -1004,7 +1006,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
           <li><a href="tel:+79096506699">+7 909 650-66-99</a></li>
           <li><span>Люблинская, 76к2</span></li>
           <li><span>Ежедневно 10:00–22:00</span></li>
-          <li><a href="#menu">Самовывоз −10%</a></li>
+          <li><a href="#menu">На вынос −10%</a></li>
         </ul>
       </div>
     </div>
@@ -1036,7 +1038,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
       <div class="method" id="methodBox">
         <label class="sel" id="mPickup">
           <input type="radio" name="method" value="pickup" checked>
-          <span><b>Самовывоз к назначенному времени</b><span>Люблинская, 76к2 · готовим к вашему времени</span></span>
+          <span><b>На вынос к назначенному времени</b><span>Люблинская, 76к2 · готовим к вашему времени</span></span>
           <span class="tagx">−10%</span>
         </label>
         <label class="off" id="mDelivery">
@@ -1083,7 +1085,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
 
       <div class="fields">
         <div id="slotWrap">
-          <span class="f-label">Время самовывоза</span>
+          <span class="f-label">Время выдачи</span>
           <div class="slots" id="slots"></div>
         </div>
         <div>
@@ -1383,6 +1385,10 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     { k: '650', label: '650 мл', f: 1 },
     { k: '850', label: '850 мл', f: 1.18 }
   ];
+  const TOM_SIZES = [
+    { k: '07', label: '0,7 л', f: 1 },
+    { k: '10', label: '1 л', f: 1.3 }
+  ];
   const PORTION_SIZES = [
     { k: 'std', label: 'Порция', f: 1 },
     { k: 'big', label: 'Двойная', f: 1.34 }
@@ -1400,12 +1406,14 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
   const DISHES = [
     { id: 'pho-bo', cat: 'soup', name: 'Фо Бо «Сайгон»', desc: 'Говяжья голяшка и тонкий рис, бульон на костях 12 часов, анис, кориандр, лайм и ростки сои.', base: '850 мл', price: 690, img: 'img/d_phobo.webp', sizes: SOUP_SIZES, spice: true, bad: 'бестселлер' },
     { id: 'pho-ga', cat: 'soup', name: 'Фо Га с имбирём', desc: 'Прозрачный куриный бульон, томлённая грудка, имбирь, зелёный лук и жареный шалот.', base: '650 мл', price: 590, img: 'img/d_phoga.webp', sizes: SOUP_SIZES, spice: true },
-    { id: 'tom-yam', cat: 'soup', name: 'Том Ям кунг', desc: 'Кокосовое молоко, креветки, листья лайма, галангал и чили. Острый и мягкий одновременно.', base: '650 мл', price: 650, img: 'img/d_tomyam.webp', sizes: SOUP_SIZES, spice: true },
+    { id: 'tom-yam', cat: 'soup', name: 'Том Ям', desc: 'Пряный традиционный суп с морепродуктами: кокосовое молоко, креветки, листья лайма, галангал и чили.', base: '0,7 л', price: 549, img: 'img/d_tomyam.webp', sizes: TOM_SIZES, spice: true, bad: 'хит' },
     { id: 'bun-cha', cat: 'hot', name: 'Бун Ча с мраморной свининой', desc: 'Свинина на углях, рисовая лапша, маринованная морковь, зелень и тёплый соус ныок-чам.', base: '420 г', price: 590, img: 'img/d_buncha.webp', sizes: PORTION_SIZES, spice: true },
     { id: 'com-rang', cat: 'hot', name: 'Ком Ранг с говядиной', desc: 'Жареный рис на кокосовом масле, говядина, яйцо, лук-порей и огурец.', base: '380 г', price: 480, img: 'img/d_comrang.webp', sizes: PORTION_SIZES, spice: false },
     { id: 'bun-bo', cat: 'hot', name: 'Бун Бо Нам Бо', desc: 'Холодная рисовая лапша, говядина, арахис, свежие травы и соус на рыбном бульоне.', base: '400 г', price: 560, img: 'img/d_bunnambo.webp', sizes: PORTION_SIZES, spice: true },
     { id: 'nem', cat: 'snack', name: 'Нэм Ран с креветкой', desc: 'Хрустящие спринг-роллы в рисовой бумаге, начинка из свинины и креветки, соус ныок-чам.', base: '4 шт · 240 г', price: 390, img: 'img/d_nem.webp', sizes: PORTION_SIZES, spice: false },
     { id: 'goi-cuon', cat: 'snack', name: 'Гой Куон', desc: 'Свежие роллы в прозрачной рисовой бумаге с креветкой, мятой и битым арахисом.', base: '3 шт · 210 г', price: 350, img: 'img/d_goicuon.webp', sizes: PORTION_SIZES, spice: false },
+    { id: 'banh-bao', cat: 'snack', name: 'Бань бао', desc: 'Паровые булочки бань бао — подаём горячими, по одной штуке.', base: '1 шт', price: 200, img: '', sizes: [{ k: 'std', label: '1 шт', f: 1 }, { k: '2', label: '2 шт', f: 1.95 }], spice: false },
+    { id: 'salad-tom', cat: 'snack', name: 'Салат том', desc: 'Свежий вьетнамский салат с заправкой из лайма и рыбного соуса.', base: '220 г', price: 549, img: 'img/d_papaya.webp', sizes: PORTION_SIZES, spice: true },
     { id: 'papaya', cat: 'snack', name: 'Салат из зелёной папайи', desc: 'Папайя, морковь, кинза, арахис и заправка из лайма и рыбного соуса.', base: '220 г', price: 320, img: 'img/d_papaya.webp', sizes: PORTION_SIZES, spice: true },
     { id: 'mango', cat: 'drink', name: 'Манго-шейк', desc: 'Спелое манго, кокосовое молоко и лёд. Без сиропов и сахара.', base: '0,4 л', price: 320, img: 'img/d_mango.webp', sizes: DRINK_SIZES, spice: false, bad: 'без сахара' },
     { id: 'coffee', cat: 'drink', name: 'Ка Пхе Суа Да', desc: 'Вьетнамский кофе через фильтр phin, сгущённое молоко и лёд.', base: '0,3 л', price: 250, img: 'img/d_coffee.webp', sizes: DRINK_SIZES, spice: false },
@@ -1616,15 +1624,27 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     }).join('');
   }
 
+  const NUM_WORDS = ['Ноль','Одна','Две','Три','Четыре','Пять','Шесть','Семь','Восемь','Девять','Десять','Одиннадцать','Двенадцать','Тринадцать','Четырнадцать','Пятнадцать','Шестнадцать','Семнадцать','Восемнадцать','Девятнадцать','Двадцать'];
+  function syncMenuCount() {
+    const el = $('#menuCountWord');
+    if (!el) return;
+    const n = DISHES.length;
+    const w = n <= 20 ? NUM_WORDS[n] : n;
+    el.textContent = (n === 1 || n > 20) ? String(w) : w;
+  }
+
   function renderDishes() {
+    syncMenuCount();
     const list = DISHES.filter(d => activeCat === 'all' || d.cat === activeCat);
     $('#dishes').innerHTML = list.map(d => {
       const sizes = d.sizes || PORTION_SIZES;
-      const def = sizes.find(s => s.k === (d.cat === 'soup' ? '650' : sizes[0].k)) || sizes[0];
+      const def = sizes.find(s => s.k === (d.cat === 'soup' ? (sizes[1] || sizes[0]).k : sizes[0].k)) || sizes[0];
       const stop = isStopped(d);
       return `<article class="dish ${stop ? 'stopped' : ''}" data-id="${d.id}">
         <div class="dish-media">
-          <img src="${d.img}" alt="${esc(d.name)}" loading="lazy">
+          ${d.img
+            ? `<img src="${d.img}" alt="${esc(d.name)}" loading="lazy">`
+            : `<div class="dish-ph" aria-hidden="true"><span>ЗОЛОТОЙ ШЕН</span></div>`}
           <span class="dish-w">${esc(d.base)}</span>
           ${stop ? '<div class="stopl"><span>стоп-лист</span></div>' : ''}
         </div>
@@ -2026,7 +2046,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
 
     const list = (o.items && o.items.list) ? o.items.list : (Array.isArray(o.items) ? o.items : []);
     const sum = list.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
-    const methodLabel = (o.items?.method || o.method) === 'delivery' ? 'Доставка по ЖК' : 'Самовывоз';
+    const methodLabel = (o.items?.method || o.method) === 'delivery' ? 'Доставка по ЖК' : 'На вынос';
     $('#trackList').innerHTML = `
       <div class="r"><span>Способ</span><span>${methodLabel}</span></div>
       <div class="r"><span>Время</span><span>${esc(o.pickup_time || '—')}</span></div>
@@ -2189,7 +2209,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
       const idx = ST_INDEX(st);
       const next = STATUSES[idx + 1];
       const list = (o.items && o.items.list) ? o.items.list : (Array.isArray(o.items) ? o.items : []);
-      const methodLabel = (o.items?.method || o.method) === 'delivery' ? 'доставка' : 'самовывоз';
+      const methodLabel = (o.items?.method || o.method) === 'delivery' ? 'доставка' : 'на вынос';
       const stLabel = st === 'cancelled' ? 'Отменён' : (STATUSES[idx]?.label || st);
       return `<div class="order-card ${st === 'new' ? 'new' : ''}">
         <div class="oc-head">
@@ -2279,7 +2299,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     $$('#methodBox label').forEach(l => l.classList.toggle('sel', $('input', l).value === method && !l.classList.contains('off')));
     $$('#methodBox input').forEach(i => { if (i.value === method) i.checked = true; });
     const lbl = $('#slotWrap .f-label');
-    if (lbl) lbl.textContent = method === 'delivery' ? 'Время доставки' : 'Время самовывоза';
+    if (lbl) lbl.textContent = method === 'delivery' ? 'Время доставки' : 'Время выдачи';
     renderCart();
   }
 
@@ -2287,7 +2307,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
      11. Котик удачи
      =================================================================== */
   const FACTS = [
-    'Скидка <b>10%</b> на самовывоз из Люблинского парка активна',
+    'Скидка <b>10%</b> на вынос из Люблинского парка активна',
     'Бульон Фо Бо томится ровно <b>12 часов</b>',
     'Промокод <b>SHEN10</b> применён к корзине',
     'Нэмы жарятся по заказу — за 4 минуты до вашего прихода',
