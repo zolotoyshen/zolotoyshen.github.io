@@ -1,4 +1,4 @@
-/* Сгенерировано 2026-12-02T06:32:10.242Z из переменных окружения. Не редактировать вручную. */
+/* Сгенерировано 2026-12-02T17:38:21.868Z из переменных окружения. Не редактировать вручную. */
 window.__ZS_ENV__ = {
   "SUPABASE_URL": "https://lfdyngovfdzobxjbpveb.supabase.co",
   "SUPABASE_ANON_KEY": "sb_publishable_IDgVwPHn3OgWFQNNmJ4bFg_Jm1UqtPS",
