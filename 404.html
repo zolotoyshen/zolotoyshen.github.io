@@ -2,6 +2,11 @@
 <html lang="ru" data-theme="night">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net 'sha256-mNJNCYtThZFjgg9uRAYSwaWJHa0WqzBycl1Jw55IGpo=' 'sha256-G/7cF39basH/3W2TlWjBHgXQVY4Xr/i3HcXv3jH4JD4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://lfdyngovfdzobxjbpveb.supabase.co wss://lfdyngovfdzobxjbpveb.supabase.co; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Золотой Шен — вьетнамская кухня в Люблинском парке</title>
 <meta name="description" content="Золотой Шен — кафе вьетнамской кухни в ЖК «Люблинский парк». Фо Бо на бульоне 12 часов, бун ча, нэмы, манго-шейк. На вынос со скидкой 10%. Люблинская, 76к2. Ежедневно 10:00–22:00.">
@@ -9,9 +14,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<!-- Версии закреплены, у двух библиотек — контрольная сумма (SRI): если файл на CDN
+     подменят, браузер его не выполнит. Tailwind Play CDN отдаёт файл без CORS-заголовка,
+     поэтому ему оставлено только закрепление версии. -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.js"
+        integrity="sha384-aBruuL0ttyjpqhEAEGYO9w/Go3USNv5HPFWQyrn/mrkddi3hwtybyaUqiqhhII0I"
+        crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+        integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
+        crossorigin="anonymous" defer></script>
 
 <!-- Конфигурация окружения: генерируется из переменных Netlify (scripts/build-config.mjs).
      В браузер попадают только публичные ключи Supabase — токен Telegram здесь отсутствует. -->
@@ -1114,6 +1126,11 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
           <span class="f-label">Телефон</span>
           <input class="input" id="fPhone" inputmode="tel" placeholder="+7 (909) 000-00-00" autocomplete="tel">
         </div>
+        <!-- ловушка для ботов: человек этого поля не видит, робот заполняет всё подряд -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden">
+          <label for="fCompany">Компания</label>
+          <input id="fCompany" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <div>
           <span class="f-label">Комментарий к заказу</span>
           <textarea class="input" id="fComment" placeholder="Без кинзы, лапшу отдельно, острый соус в пакетике…"></textarea>
@@ -1297,7 +1314,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const money = n => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const KEYS = { cart: 'zs_cart_v1', theme: 'zs_theme_v1', orders: 'zs_orders_v1', menu: 'zs_menu_v1', settings: 'zs_settings_v1', last: 'zs_last_order_v1' };
+  const KEYS = { cart: 'zs_cart_v1', theme: 'zs_theme_v1', orders: 'zs_orders_v1', menu: 'zs_menu_v1', settings: 'zs_settings_v1', last: 'zs_last_order_v1', cooldown: 'zs_order_gap_v1' };
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -1882,7 +1899,34 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
       : 'Оплата в кафе при получении. Мы позвоним для подтверждения.';
   }
 
+  /* ── защита от спама ─────────────────────────────────────────────
+     Ловушка: поле fCompany скрыто от человека. Робот заполняет все поля
+     подряд — если оно не пустое, заказ молча не отправляем.
+     Пауза: между заказами одного браузера не меньше 30 секунд, чтобы
+     скрипт не забил панель сотней фальшивых заказов. */
+  const ORDER_COOLDOWN_MS = 30000;
+
+  function spamGuard() {
+    const trap = $('#fCompany');
+    if (trap && trap.value.trim()) return 'bot';
+    const lastAt = store.get(KEYS.cooldown, 0);
+    const left = ORDER_COOLDOWN_MS - (Date.now() - (Number(lastAt) || 0));
+    if (lastAt && left > 0) return Math.ceil(left / 1000);
+    return null;
+  }
+
   async function placeOrder() {
+    const guard = spamGuard();
+    if (guard === 'bot') {
+      // роботу показываем обычный успех, чтобы он не подбирал обход
+      toast('Заказ принят');
+      return;
+    }
+    if (typeof guard === 'number') {
+      toast('Заказ уже отправлен — подождите ' + guard + ' с');
+      return;
+    }
+
     const name = $('#fName').value.trim();
     const phoneRaw = $('#fPhone').value.replace(/\D/g, '');
     const comment = $('#fComment').value.trim();
@@ -1926,6 +1970,9 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
         toast('Не удалось отправить заказ: ' + (error.message || 'ошибка базы'));
       } else stored = true;
     }
+    store.set(KEYS.cooldown, Date.now());
+    const trapField = $('#fCompany');
+    if (trapField) trapField.value = '';
     if (!stored) {
       // демо-режим или ошибка базы — сохраняем локально, чтобы гость не потерял заказ
       const arr = demoOrders();
@@ -2128,7 +2175,37 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     $('#authErr').textContent = 'Сессия завершена — войдите снова.';
   }
 
+  /* Защита от подбора пароля: 5 неудачных попыток — пауза 5 минут.
+     Хранится в браузере, поэтому не спасает от распределённого перебора,
+     но останавливает скрипт, который просто перебирает словарь. */
+  const LOGIN_KEY = 'zs_login_guard_v1';
+  const LOGIN_MAX = 5;
+  const LOGIN_LOCK_MS = 5 * 60 * 1000;
+
+  function loginGuardCheck() {
+    const g = store.get(LOGIN_KEY, { fails: 0, until: 0 }) || { fails: 0, until: 0 };
+    if (g.until && Date.now() < g.until) {
+      return Math.ceil((g.until - Date.now()) / 60000);
+    }
+    if (g.until && Date.now() >= g.until) store.set(LOGIN_KEY, { fails: 0, until: 0 });
+    return 0;
+  }
+
+  function loginGuardFail() {
+    const g = store.get(LOGIN_KEY, { fails: 0, until: 0 }) || { fails: 0, until: 0 };
+    const fails = (Number(g.fails) || 0) + 1;
+    const until = fails >= LOGIN_MAX ? Date.now() + LOGIN_LOCK_MS : 0;
+    store.set(LOGIN_KEY, { fails: until ? 0 : fails, until });
+    return until ? 0 : Math.max(0, LOGIN_MAX - fails);
+  }
+
   async function doLogin() {
+    const lockedFor = loginGuardCheck();
+    if (lockedFor) {
+      $('#authErr').textContent = 'Слишком много попыток. Повторите через ' + lockedFor + ' мин';
+      return;
+    }
+
     const email = $('#adminEmail').value.trim();
     const pass = $('#adminPass').value;
     const err = $('#authErr');
@@ -2150,6 +2227,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     btn.disabled = false; btn.textContent = 'Войти';
 
     if (error) {
+      const left = loginGuardFail();
       const map = {
         invalid_credentials: 'Неверный email или пароль',
         email_not_confirmed: 'Email не подтверждён — подтвердите пользователя в Supabase',
@@ -2157,11 +2235,14 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
         user_not_found: 'Такого пользователя нет — создайте его в Supabase → Authentication → Users'
       };
       const raw = error.message || '';
-      err.textContent = /fetch|network|load failed/i.test(raw)
+      const base = /fetch|network|load failed/i.test(raw)
         ? 'Нет связи с Supabase: проверьте VITE_SUPABASE_URL и соединение'
         : (map[error.code] || map[raw] || raw || 'Не удалось войти');
+      err.textContent = left > 0 ? base + '. Осталось попыток: ' + left + ', потом пауза 5 минут'
+                                 : base + '. Вход заблокирован на 5 минут';
       return;
     }
+    store.set(LOGIN_KEY, { fails: 0, until: 0 });
     session = data.session;
     $('#adminPass').value = '';
     reflectAuth();
