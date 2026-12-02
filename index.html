@@ -1607,7 +1607,7 @@ textarea.input{height:auto;min-height:74px;padding:12px 13px;resize:vertical;lin
     const sub = subtotal();
     $('#sums').innerHTML = `
       <div class="row"><span>Блюда</span><span class="mono">${money(sub)}</span></div>
-      ${method === 'pickup' ? `<div class="row disc"><span>Самовывоз −10%</span><span class="mono">−${money(Math.round(sub * 0.10))}</span></div>` : ''}
+      ${method === 'pickup' ? `<div class="row disc"><span>На вынос −10%</span><span class="mono">−${money(Math.round(sub * 0.10))}</span></div>` : ''}
       ${promo ? `<div class="row disc"><span>Промокод SHEN10 −5%</span><span class="mono">−${money(Math.round(sub * 0.05))}</span></div>` : ''}
       ${deliveryFee() ? `<div class="row"><span>Доставка по ЖК</span><span class="mono">+${money(deliveryFee())}</span></div>` : ''}
       <div class="row"><span>Оплата</span><span>${SBP_ENABLED && payMethod === 'sbp' ? 'СБП, сейчас' : 'при получении'}</span></div>
